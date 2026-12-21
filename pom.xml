@@ -33,3 +33,6 @@
 
 
 </project>
+<properties>
+    <sonar.projectKey>hello-world-sonarqube</sonar.projectKey>
+</properties>
