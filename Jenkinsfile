@@ -47,10 +47,9 @@ pipeline {
                 withSonarQubeEnv('SonarQube') {
 
                     sh '''
-                    mvn sonar:sonar \
-                    -Dsonar.projectKey=hello-world-sonarqube \
-                    -Dsonar.projectName=hello-world-sonarqube
-                    '''
+                   mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.0.0.4389:sonar \
+-Dsonar.projectKey=hello-world-sonarqube \
+-Dsonar.projectName=hello-world-sonarqube
 
                 }
 
