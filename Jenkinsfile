@@ -62,23 +62,25 @@ pipeline {
 
         stage('Deploy to Tomcat') {
 
-            steps {
+    steps {
 
-                sh '''
+        sh '''
 
-                sudo systemctl stop tomcat
+        sudo /opt/tomcat/bin/shutdown.sh || true
 
-                sudo rm -rf /opt/tomcat/webapps/hello*
+        sleep 10
 
-                sudo cp target/hello.war /opt/tomcat/webapps/
+        sudo rm -rf /opt/tomcat/webapps/hello*
 
-                sudo systemctl start tomcat
+        sudo cp target/hello.war /opt/tomcat/webapps/
 
-                '''
+        sudo /opt/tomcat/bin/startup.sh
 
-            }
+        '''
 
-        }
+    }
+
+}
 
 
     }
