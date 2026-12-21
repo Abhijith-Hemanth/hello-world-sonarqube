@@ -48,7 +48,8 @@ pipeline {
 
                     sh '''
                     mvn sonar:sonar \
-                    -Dsonar.projectKey=hello-world-sonarqube
+                    -Dsonar.projectKey=hello-world-sonarqube \
+                    -Dsonar.projectName=hello-world-sonarqube
                     '''
 
                 }
@@ -94,24 +95,6 @@ pipeline {
         failure {
 
             echo 'Pipeline failed'
-
-
-stage('SonarQube Analysis') {
-
-    steps {
-
-        withSonarQubeEnv('SonarQube') {
-
-            sh '''
-            mvn sonar:sonar \
-            -Dsonar.projectKey=hello-world-sonarqube \
-            -Dsonar.projectName=hello-world-sonarqube
-            '''
-
-        }
-
-    }
-}
 
         }
 
