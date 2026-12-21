@@ -19,9 +19,14 @@
     <properties>
 
         <maven.compiler.source>21</maven.compiler.source>
+
         <maven.compiler.target>21</maven.compiler.target>
 
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
         <sonar.projectKey>hello-world-sonarqube</sonar.projectKey>
+
+        <sonar.projectName>hello-world-sonarqube</sonar.projectName>
 
     </properties>
 
@@ -30,7 +35,11 @@
 
         <finalName>hello</finalName>
 
+
         <plugins>
+
+
+            <!-- WAR file generation -->
 
             <plugin>
 
@@ -42,7 +51,23 @@
 
             </plugin>
 
+
+
+            <!-- SonarQube Scanner -->
+
+            <plugin>
+
+                <groupId>org.sonarsource.scanner.maven</groupId>
+
+                <artifactId>sonar-maven-plugin</artifactId>
+
+                <version>5.0.0.4389</version>
+
+            </plugin>
+
+
         </plugins>
+
 
     </build>
 
